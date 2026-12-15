@@ -1,62 +1,85 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-app="planner">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planner Escolar Familiar</title>
-<meta name="theme-color" content="#4f46e5"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#003a70"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core/css/tokens.css?v=1.0.1">
+<link rel="stylesheet" href="../core/css/components.css?v=1.0.1">
+<link rel="stylesheet" href="css/app.css?v=2.2.0">
+<script>try{const t=localStorage.getItem('core.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<div class="wrap">
-<header class="top">
- <div class="brand"><div class="logo">📚</div><div><h1>Planner Escolar Familiar</h1><p>Provas, conteúdos e rotina de estudos em um só lugar</p></div></div>
- <div class="header-tools"><span class="badge">☁️ Dados compartilhados</span><div class="account-tools"><span id="user-label" class="muted account-email"></span><div class="account-bottom"><span class="version-badge" id="version-top">APP</span><button id="logout" class="secondary hidden">Sair</button></div></div></div>
-</header>
-<section id="auth-view" class="card auth">
- <h2>Entrar no planner</h2><p class="muted">Entre com sua conta. Você só vê os planners aos quais o administrador der acesso ou que você mesmo criar.</p>
- <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com"></div>
- <div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></div>
- <div class="actions"><button id="login">Entrar</button><button id="signup" class="secondary">Criar conta</button><button id="forgot" class="secondary">Esqueci a senha</button></div>
- <div id="auth-msg" class="notice small">Se a confirmação por e-mail estiver ativada no Supabase, confirme o cadastro antes de entrar.</div>
-</section>
-<main id="app-view" class="hidden">
- <div id="planner-bar" class="planner-bar hidden">
-  <select id="planner-select" aria-label="Planner atual"></select>
-  <span id="role-badge" class="role-badge"></span>
-  <button id="new-planner" class="secondary">＋ Novo planner</button>
- </div>
+<div id="auth-view"><main class="c-login" aria-labelledby="auth-title"><div class="c-login__card">
+ <header class="c-login__head"><span class="c-mark"><span data-icon="backpack"></span></span><h1 class="c-login__title" id="auth-title">Planner Escolar Familiar</h1><p class="c-login__sub">Provas, conteúdos e rotina de estudos em um só lugar.</p></header>
+ <div class="c-login__body">
+  <div class="c-field"><label class="c-label" for="email">E-mail</label><input class="c-input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com"></div>
+  <div class="c-field"><label class="c-label" for="password">Senha</label><input class="c-input" id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></div>
+  <button class="c-btn c-btn--primary c-btn--block" type="button" id="login">Entrar</button>
+  <div class="c-login__row"><button class="c-btn c-btn--ghost" type="button" id="signup">Criar conta</button><button class="c-btn c-btn--ghost" type="button" id="forgot">Esqueci a senha</button></div>
+  <div id="auth-msg" class="c-note">Você vê os planners que o administrador liberar para você ou que você mesmo criar.</div>
+ </div></div></main></div>
+<div id="app-view" class="app hidden">
+ <aside class="side" id="side" aria-label="Menu">
+  <div class="side-brand"><span class="c-mark"><span data-icon="backpack"></span></span><div><b>Planner Escolar</b><small id="version-top">v2.2.0</small></div></div>
+  <nav class="side-nav" id="tabs">
+   <button class="tab active" type="button" data-tab="home"><span data-icon="home"></span>Início</button>
+   <button class="tab" type="button" data-tab="records"><span data-icon="list"></span>Registros</button>
+   <button class="tab" type="button" data-tab="import" id="tab-import"><span data-icon="sparkles"></span>Importar</button>
+   <button class="tab hidden" type="button" data-tab="users" id="tab-users"><span data-icon="users"></span>Usuários</button>
+   <button class="tab" type="button" data-tab="settings"><span data-icon="settings"></span>Configurações</button>
+  </nav>
+  <div class="side-foot"><span id="user-label" class="account-email"></span><button type="button" id="theme-toggle"><span data-icon="moon"></span>Tema claro/escuro</button><button id="logout" type="button" class="hidden"><span data-icon="logout"></span>Sair</button></div>
+ </aside>
+ <div class="side-backdrop" id="side-backdrop"></div>
+ <div class="main">
+  <header class="topbar">
+   <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Abrir menu"><span data-icon="menu"></span></button>
+   <div class="top-brand"><span class="c-mark"><span data-icon="backpack"></span></span><span>Planner Escolar</span></div>
+   <div id="planner-bar" class="planner-bar hidden">
+    <select id="planner-select" aria-label="Planner atual"></select>
+    <span id="role-badge" class="role-badge"></span>
+    <button id="new-planner" type="button" class="secondary"><span data-icon="plus"></span>Novo planner</button>
+   </div>
+  </header>
+  <div class="content">
+
+
  <div id="planner-banner" class="banner hidden"></div>
  <div id="view-empty" class="view card empty-state hidden">
   <h2>Você ainda não tem um planner</h2>
   <p class="muted">Peça ao administrador para liberar o seu acesso a um planner existente ou crie o seu próprio planner.</p>
-  <div class="actions" style="justify-content:center"><button id="new-planner-2">＋ Criar meu planner</button></div>
+  <div class="actions" style="justify-content:center"><button id="new-planner-2" type="button"><span data-icon="plus"></span>Criar meu planner</button></div>
  </div>
  <div id="planner-area" class="hidden">
- <nav class="tabs" id="tabs"><button class="tab active" data-tab="home">🏠 Início</button><button class="tab" data-tab="records">📋 Registros</button><button class="tab" data-tab="import" id="tab-import">✨ Importar</button><button class="tab hidden" data-tab="users" id="tab-users">👥 Usuários</button><button class="tab" data-tab="settings">⚙️ Configurações</button></nav>
+ 
  <div id="view-home" class="view">
   <div class="stats"><div class="stat"><strong id="stat-week">0</strong><span>Provas nesta semana</span></div><div class="stat"><strong id="stat-next">—</strong><span id="stat-next-sub">Próxima prova</span></div><div class="stat"><strong id="stat-subjects">0</strong><span>Disciplinas cadastradas</span></div></div>
   <div class="layout">
    <section class="card weekpanel">
-    <div class="weekhead"><h2>Planner semanal</h2><div class="actions"><button id="prev-week" class="secondary">‹</button><button id="today-week" class="secondary">Hoje</button><button id="next-week" class="secondary">›</button></div></div>
+    <div class="weekhead"><h2>Planner semanal</h2><div class="actions"><button id="prev-week" type="button" class="secondary" aria-label="Semana anterior">‹</button><button id="today-week" class="secondary">Hoje</button><button id="next-week" type="button" class="secondary" aria-label="Próxima semana">›</button></div></div>
     <p id="week-label" class="muted small"></p>
     <div id="week-grid" class="weekgrid"></div>
     <div class="footer">Toque em um dia para ver as provas e conteúdos daquela data.</div>
    </section>
    <aside class="card">
-    <div class="weekhead"><h2 id="selected-title">Agenda do dia</h2><button id="add-item">＋ Cadastrar</button></div>
+    <div class="weekhead"><h2 id="selected-title">Agenda do dia</h2><button id="add-item" type="button"><span data-icon="plus"></span>Cadastrar</button></div>
     <div id="day-list"><p class="muted">Selecione um dia no planner.</p></div>
    </aside>
   </div>
  </div>
- <div id="view-records" class="view hidden"><div class="actions" style="margin-bottom:12px"><button id="add-item-2">＋ Cadastrar prova</button></div><section class="card"><div class="weekhead"><div><h2 style="margin:0">Todos os próximos registros</h2><p class="muted small" style="margin:4px 0">Lista do planner selecionado, sincronizada pelo Supabase.</p></div><label class="small muted"><input type="checkbox" id="show-past"> Mostrar passadas</label> <select id="filter-subject" style="border:1px solid #d8deea;border-radius:9px;padding:8px"><option value="">Todas as disciplinas</option></select></div><div id="all-list"></div></section></div>
+ <div id="view-records" class="view hidden"><div class="actions" style="margin-bottom:12px"><button id="add-item-2" type="button"><span data-icon="plus"></span>Cadastrar prova</button></div><section class="card"><div class="weekhead"><div><h2 style="margin:0">Todos os próximos registros</h2><p class="muted small" style="margin:4px 0">Lista do planner selecionado, sincronizada pelo Supabase.</p></div><label class="small muted"><input type="checkbox" id="show-past"> Mostrar passadas</label> <select id="filter-subject" style="width:auto"><option value="">Todas as disciplinas</option></select></div><div id="all-list"></div></section></div>
  <div id="view-import" class="view hidden"><section class="card"><h2 style="margin:0 0 8px">Importar calendário/roteiro</h2>
   <p class="muted small">Envie PDF, foto ou imagem com datas de provas e conteúdos. A IA tentará organizar os registros; revise antes de salvar.</p>
   <div class="importbox">
    <div class="field"><label for="import-file">Arquivo PDF ou foto</label><input id="import-file" type="file" accept="application/pdf,image/*"></div>
-   <div class="actions"><button id="ai-import">✨ Ler com IA</button><button id="save-import" class="secondary hidden">Salvar registros</button></div>
+   <div class="actions"><button id="ai-import" type="button"><span data-icon="sparkles"></span>Ler com IA</button><button id="save-import" class="secondary hidden">Salvar registros</button></div>
    <div id="import-status" class="small muted" style="margin-top:8px"></div>
   </div>
   <div id="import-preview"></div>
@@ -64,7 +87,7 @@
  <div id="view-users" class="view hidden">
   <section class="card" id="users-manage">
    <div class="weekhead"><div><h2 style="margin:0">Usuários do planner</h2><p id="users-planner-name" class="muted small" style="margin:4px 0"></p></div><span class="pill" id="users-kind"></span></div>
-   <div class="actions" style="margin:8px 0"><button id="rename-planner" class="secondary">✎ Renomear</button><button id="delete-planner" class="danger hidden">🗑 Excluir planner</button></div>
+   <div class="actions" style="margin:8px 0"><button id="rename-planner" type="button" class="secondary"><span data-icon="edit"></span>Renomear</button><button id="delete-planner" type="button" class="danger hidden"><span data-icon="trash"></span>Excluir planner</button></div>
    <div id="members-list"><p class="muted small">Carregando...</p></div>
    <form id="invite-form" class="invite-form">
     <div class="field"><label for="invite-email">Dar acesso por e-mail</label><input id="invite-email" type="email" required placeholder="pessoa@exemplo.com"></div>
@@ -81,15 +104,23 @@
  </div>
  <div id="view-settings" class="view hidden"><section class="card" id="backup-panel">
   <div class="weekhead"><div><h2 style="margin:0">Backup e restauração</h2><p class="muted small" style="margin:4px 0">Exporte os dados do planner selecionado para um arquivo JSON ou restaure um backup anterior.</p></div><span class="pill">JSON</span></div>
-  <div class="actions" style="margin-top:12px"><button id="export-json">⬇ Exportar JSON</button><button id="import-json-trigger" class="secondary">⬆ Importar JSON</button><input id="import-json-file" type="file" accept=".json,application/json" class="hidden"></div>
+  <div class="actions" style="margin-top:12px"><button id="export-json" type="button">Exportar JSON</button><button id="import-json-trigger" type="button" class="secondary">Importar JSON</button><input id="import-json-file" type="file" accept=".json,application/json" class="hidden"></div>
   <div id="json-status" class="small muted" style="margin-top:9px">O backup inclui os registros de provas e conteúdos do planner selecionado. Guarde o arquivo em local seguro.</div>
  </section></div>
  </div>
- <div class="footer">Planner Escolar Familiar <span id="version"></span> · Supabase Auth + banco compartilhado</div>
-</main>
+ <div class="footer">Planner Escolar Familiar <span id="version"></span></div>
+  </div>
+ </div>
+ <nav class="bottomnav" aria-label="Navegação rápida">
+  <button class="tab active" type="button" data-tab="home"><span data-icon="home"></span>Início</button>
+  <button class="tab" type="button" data-tab="records"><span data-icon="list"></span>Registros</button>
+  <button class="bn-add" type="button" id="bn-add" aria-label="Cadastrar prova"><span data-icon="plus"></span></button>
+  <button class="tab" type="button" data-tab="import" id="bn-import"><span data-icon="sparkles"></span>Importar</button>
+  <button class="tab" type="button" data-tab="settings"><span data-icon="settings"></span>Ajustes</button>
+ </nav>
 </div>
 <div id="modalback" class="modalback hidden"><div class="modal">
- <div class="weekhead"><h2 id="modal-title">Cadastrar prova</h2><button id="close-modal" class="secondary">✕</button></div>
+ <div class="weekhead"><h2 id="modal-title">Cadastrar prova</h2><button id="close-modal" type="button" class="secondary icon-btn" aria-label="Fechar"><span data-icon="x"></span></button></div>
  <form id="item-form">
   <input type="hidden" id="item-id">
   <div class="row"><div class="field"><label for="subject">Disciplina</label><input id="subject" required placeholder="Ex.: Matemática"></div><div class="field"><label for="date">Data da prova</label><input id="date" type="date" required></div></div>
@@ -100,18 +131,18 @@
  </form>
 </div></div>
 <div id="detailback" class="modalback hidden"><div class="modal">
- <div class="weekhead"><h2 id="detail-title">Prova</h2><button id="close-detail" class="secondary">✕</button></div>
+ <div class="weekhead"><h2 id="detail-title">Prova</h2><button id="close-detail" type="button" class="secondary icon-btn" aria-label="Fechar"><span data-icon="x"></span></button></div>
  <div id="detail-body"></div>
 </div></div>
 <div id="plannermodal" class="modalback hidden"><div class="modal">
- <div class="weekhead"><h2>Novo planner</h2><button id="close-planner-modal" class="secondary">✕</button></div>
+ <div class="weekhead"><h2>Novo planner</h2><button id="close-planner-modal" type="button" class="secondary icon-btn" aria-label="Fechar"><span data-icon="x"></span></button></div>
  <form id="planner-form">
   <div class="field"><label for="planner-name">Nome do planner</label><input id="planner-name" required minlength="2" maxlength="80" placeholder="Ex.: Provas do Pedro"></div>
   <p class="small muted">Você será o administrador deste planner e decide quem pode ler ou editar. Ele é separado do planner Marista.</p>
   <div class="actions"><button type="submit">Criar planner</button><button type="button" id="cancel-planner-modal" class="secondary">Cancelar</button></div>
  </form>
 </div></div>
-<div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script src="js/00-config.js"></script>
 <script src="js/01-base.js"></script>
 <script src="js/02-planners.js"></script>
@@ -120,5 +151,7 @@
 <script src="js/05-usuarios.js"></script>
 <script src="js/06-auth.js"></script>
 <script src="js/07-iniciar.js"></script>
+<script src="../core/js/icons.js?v=1.0.1"></script>
+<script src="js/08-layout.js"></script>
 </body>
 </html>

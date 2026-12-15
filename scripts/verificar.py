@@ -56,7 +56,7 @@ print('arquivos js fora do index.html:', [f for f in em_disco if f not in carreg
 sw = open('sw.js', encoding='utf-8').read()
 cache = re.findall(r"'\./([^']+)'", sw)
 print('arquivos do SW inexistentes:', [c for c in cache if c and not os.path.exists(c)] or 'nenhum')
-print('arquivos do app fora do SW:', [f for f in carregados + ['css/estilos.css'] if f not in cache] or 'nenhum')
+print('arquivos do app fora do SW:', [f for f in carregados + ['css/app.css'] if f not in cache] or 'nenhum')
 v = re.search(r"APP_VERSION='v([\d.]+)'", allj).group(1)
 cv = re.search(r"planner-escolar-v([\d.]+)", sw).group(1)
 print('versão no JS:', v, '| cache do SW:', cv, '| OK' if v == cv else '| DIVERGENTE'); problemas += (v != cv)
