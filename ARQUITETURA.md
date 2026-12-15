@@ -46,3 +46,6 @@ o estado fica no objeto único `S` (`js/01-base.js`) e os nomes de função não
 ## Histórico
 - **v2.1.0**: aba Usuários do administrador geral lista todos os usuários cadastrados com seletor de permissão (sem digitar e-mail). E-mail continua para quem ainda não tem conta.
 - **v2.0.0**: planners (Marista e genéricos), permissões por usuário, convites, RLS, código separado em css/ e js/.
+
+## Backend
+Os scripts SQL e a função de IA ficam no repositório privado `nutri-apps-backend` (pasta `supabase/`). Mudanças no banco: nova migração lá.
