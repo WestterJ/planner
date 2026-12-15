@@ -9,7 +9,8 @@ o estado fica no objeto único `S` (`js/01-base.js`) e os nomes de função não
 | Arquivo | Responsabilidade |
 |---|---|
 | `index.html` | Estrutura das telas, modais e ordem dos scripts |
-| `css/estilos.css` | Todo o visual (inclui estilos de planners, banner e usuários no fim) |
+| `css/app.css` | Visual próprio do Planner, sobre a base comum (`../core/`: cores, fonte, ícones, tema) |
+| `js/08-layout.js` | Menu lateral/gaveta, barra inferior, ícones e tema claro/escuro |
 | `js/00-config.js` | Versão (`APP_VERSION`), chaves públicas do Supabase, rótulos de papéis, lista de abas |
 | `js/01-base.js` | Utilidades (datas, `esc`, `toast`), estado `S`, cliente Supabase, `canEdit()` / `canManage()` |
 | `js/02-planners.js` | Planners do usuário: carregar, seletor, banner, aplicar permissões na tela, criar planner |

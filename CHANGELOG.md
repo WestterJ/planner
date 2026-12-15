@@ -2,6 +2,12 @@
 
 Reúne os antigos arquivos LEIA-ME (mais recente primeiro). Novas versões: acrescentar no topo.
 
+## v2.2.0 — base comum (15/12/2026)
+- Visual da família de apps (westterj.github.io/core): menu lateral marinho no lugar das abas, destaque roxo, fonte Inter, ícones desenhados, tema claro/escuro.
+- Login no modelo comum; seletor de planner e papel no topo.
+- Celular: barra inferior (Início, Registros, +, Importar, Ajustes) e menu ☰ com Usuários e Sair. A barra respeita as permissões (leitor não vê + nem Importar).
+- css/estilos.css trocado por css/app.css; novo js/08-layout.js. Nenhuma regra de dados mudou.
+
 ## LEIA-ME-v2.1.0
 
 ```text
