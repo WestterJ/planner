@@ -41,7 +41,7 @@ async function doForgot(){
  const {error}=await S.sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});
  $('#auth-msg').textContent=error?error.message:'Enviamos um link para redefinir a senha. Confira seu e-mail.';
 }
-async function doLogout(){await S.sb.auth.signOut();resetSession();showAuth('Você saiu da conta.')}
+async function doLogout(){await S.sb.auth.signOut({scope:'local'});resetSession();showAuth('Você saiu da conta.')}
 
 function watchAuth(){
  S.sb.auth.onAuthStateChange((event,session)=>{
