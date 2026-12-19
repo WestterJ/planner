@@ -45,7 +45,7 @@ async function doLogout(){await S.sb.auth.signOut({scope:'local'});resetSession(
 
 function watchAuth(){
  S.sb.auth.onAuthStateChange((event,session)=>{
-  if(event==='PASSWORD_RECOVERY'){const np=prompt('Digite a nova senha (mínimo 6 caracteres):');if(np&&np.length>=6)S.sb.auth.updateUser({password:np}).then(({error})=>toast(error?error.message:'Senha atualizada.'))}
+  if(event==='PASSWORD_RECOVERY'){CoreDialog.prompt({title:'Criar nova senha',message:'Você abriu o link de redefinição de senha.',label:'Nova senha',type:'password',minLength:6,ok:'Salvar senha'}).then(np=>{if(np)S.sb.auth.updateUser({password:np}).then(({error})=>toast(error?error.message:'Senha atualizada.'))})}
   if(session?.user){setTimeout(()=>enterApp(session.user),0)} // fora do callback para não travar o cliente Supabase
   else{resetSession();showAuth()}
  });

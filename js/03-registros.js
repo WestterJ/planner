@@ -102,7 +102,7 @@ async function saveItem(e){
 }
 async function deleteItem(){
  const id=$('#item-id').value;
- if(!id||!canEdit()||!confirm('Excluir este registro para todos os usuários deste planner?'))return;
+ if(!id||!canEdit()||!(await CoreDialog.confirm({title:'Excluir registro',message:'Excluir este registro para todos os usuários deste planner?',ok:'Excluir',danger:true})))return;
  try{
   const {error}=await S.sb.from('school_planner_items').delete().eq('id',id).eq('planner_id',S.planner.planner_id);
   if(error)throw error;

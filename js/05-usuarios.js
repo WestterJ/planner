@@ -69,12 +69,12 @@ async function usersRpc(fn,args,okMsg){
  }catch(e){toast(friendlyError(e));await loadUsersTab()}
 }
 
-function onMembersClick(e){
+async function onMembersClick(e){
  const b=e.target.closest('button[data-act]');if(!b||!canManage())return;
  const pid=S.planner.planner_id,act=b.dataset.act;
  if(act==='pause')return usersRpc('sp_update_member',{p_planner:pid,p_user:b.dataset.user,p_role:b.dataset.role,p_active:false},'Acesso pausado.');
  if(act==='resume')return usersRpc('sp_update_member',{p_planner:pid,p_user:b.dataset.user,p_role:b.dataset.role,p_active:true},'Acesso reativado.');
- if(act==='remove'){if(!confirm('Remover o acesso de '+b.dataset.email+' a este planner?'))return;return usersRpc('sp_remove_member',{p_planner:pid,p_user:b.dataset.user},'Acesso removido.')}
+ if(act==='remove'){if(!(await CoreDialog.confirm({title:'Remover acesso',message:'Remover o acesso de '+b.dataset.email+' a este planner?',ok:'Remover',danger:true})))return;return usersRpc('sp_remove_member',{p_planner:pid,p_user:b.dataset.user},'Acesso removido.')}
  if(act==='del-invite')return usersRpc('sp_remove_invite',{p_invite:b.dataset.invite},'Convite cancelado.');
 }
 function onMembersChange(e){
@@ -99,7 +99,7 @@ async function inviteUser(e){
 
 async function renamePlanner(){
  if(!canManage())return;
- const nome=prompt('Novo nome do planner:',S.planner.name);
+ const nome=await CoreDialog.prompt({title:'Renomear planner',label:'Novo nome',value:S.planner.name,ok:'Renomear'});
  if(!nome||nome.trim()===S.planner.name)return;
  try{
   const {error}=await S.sb.rpc('sp_rename_planner',{p_planner:S.planner.planner_id,p_name:nome});
@@ -110,9 +110,8 @@ async function renamePlanner(){
 
 async function deletePlanner(){
  if(!canManage()||S.planner.kind!=='generico')return;
- const nome=prompt('Excluir apaga TODAS as provas e acessos deste planner e não tem volta.\nDigite o nome do planner para confirmar:\n'+S.planner.name);
+ const nome=await CoreDialog.prompt({title:'Excluir planner',message:'Excluir apaga TODAS as provas e acessos deste planner e não tem volta.\n\nPara confirmar, digite o nome do planner: '+S.planner.name,label:'Nome do planner',ok:'Excluir de vez',danger:true,mustEqual:S.planner.name,mustEqualMsg:'O nome digitado não confere.'});
  if(nome===null)return;
- if(nome.trim()!==S.planner.name)return toast('O nome digitado não confere. Nada foi excluído.');
  try{
   const {error}=await S.sb.rpc('sp_delete_planner',{p_planner:S.planner.planner_id});
   if(error)throw error;
