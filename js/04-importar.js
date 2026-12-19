@@ -94,7 +94,7 @@ async function importJsonFile(e){
     status:['A estudar','Revisando','Estudado','Realizada'].includes(x.status)?x.status:'A estudar',priority:['normal','alta','baixa'].includes(x.priority)?x.priority:'normal',created_by:S.user.id,updated_by:S.user.id};
   });
   if(!clean.length)throw Error('O arquivo não contém registros para importar.');
-  if(!confirm(`Foram encontrados ${clean.length} registro(s).\n\nOK = adicionar ao planner "${S.planner.name}".\nCancelar = não importar.`))return;
+  if(!(await CoreDialog.confirm({title:'Importar registros',message:`Foram encontrados ${clean.length} registro(s). Adicionar ao planner "${S.planner.name}"?`,ok:'Adicionar',cancel:'Não importar'})))return;
   const nov=clean.filter(x=>!isDup(x));
   if(!nov.length)throw Error('Todos os registros do arquivo já existem neste planner.');
   const {error}=await S.sb.from('school_planner_items').insert(nov);

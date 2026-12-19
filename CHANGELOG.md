@@ -1,5 +1,9 @@
 # Planner Escolar Familiar — histórico de versões
 
+## v2.3.0 — 19/12/2026
+- Confirmações e campos de digitação no design comum (core/js/dialogs.js), no lugar das caixas do navegador: remover acesso, renomear e excluir planner, excluir registro, importar e nova senha.
+- Excluir planner: o nome é conferido na própria janela, que mostra o erro sem fechar.
+
 ## v2.2.1 — 17/12/2026
 - "Sair" desconecta só este navegador (scope local). Antes, sair derrubava a sessão em todos os aparelhos.
 - Trocar a senha continua desconectando todos os aparelhos, por segurança.
