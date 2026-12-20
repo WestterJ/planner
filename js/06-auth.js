@@ -30,6 +30,7 @@ async function doLogin(){
 }
 async function doSignup(){
  try{
+  if(($('#password').value||'').length<8)throw new Error('Use uma senha com pelo menos 8 caracteres.');
   const {data,error}=await S.sb.auth.signUp({email:$('#email').value.trim(),password:$('#password').value});
   if(error)throw error;
   $('#auth-msg').textContent=data.session?'Conta criada. Você já pode usar o planner: crie o seu ou aguarde o administrador liberar um planner.':'Conta criada. Confira o e-mail para confirmar o cadastro e depois entre.';
@@ -45,7 +46,7 @@ async function doLogout(){await S.sb.auth.signOut({scope:'local'});resetSession(
 
 function watchAuth(){
  S.sb.auth.onAuthStateChange((event,session)=>{
-  if(event==='PASSWORD_RECOVERY'){CoreDialog.prompt({title:'Criar nova senha',message:'Você abriu o link de redefinição de senha.',label:'Nova senha',type:'password',minLength:6,ok:'Salvar senha'}).then(np=>{if(np)S.sb.auth.updateUser({password:np}).then(({error})=>toast(error?error.message:'Senha atualizada.'))})}
+  if(event==='PASSWORD_RECOVERY'){CoreDialog.prompt({title:'Criar nova senha',message:'Você abriu o link de redefinição de senha.',label:'Nova senha',type:'password',minLength:8,ok:'Salvar senha'}).then(np=>{if(np)S.sb.auth.updateUser({password:np}).then(({error})=>toast(error?error.message:'Senha atualizada.'))})}
   if(session?.user){setTimeout(()=>enterApp(session.user),0)} // fora do callback para não travar o cliente Supabase
   else{resetSession();showAuth()}
  });

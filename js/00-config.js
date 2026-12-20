@@ -1,8 +1,8 @@
 'use strict';
 /* Planner Escolar Familiar — configuração e versão. Ver ARQUITETURA.md */
-const APP_VERSION='v2.3.1';
+const APP_VERSION='v2.3.2';
 const PDF_WORKER_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-// v2.3.1: o leitor de PDF (~95 KB comprimido) é baixado só na primeira importação de PDF, não na abertura.
+// v2.3.2: o leitor de PDF (~95 KB comprimido) é baixado só na primeira importação de PDF, não na abertura.
 const PDF_LIB_URL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 let _pdfCarregando=null;
 function carregarPdfJs(){

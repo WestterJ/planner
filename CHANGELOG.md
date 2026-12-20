@@ -1,5 +1,8 @@
 # Planner Escolar Familiar — histórico de versões
 
+## v2.3.2 — 20/12/2026
+- Senha nova com no mínimo 8 caracteres (cadastro e troca de senha). Quem já tem senha de 6 continua entrando normalmente.
+
 ## v2.3.1 — 19/12/2026
 - Abertura mais leve: o leitor de PDF (~95 KB comprimido) é baixado só na primeira importação de PDF.
 
