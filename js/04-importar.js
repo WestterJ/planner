@@ -1,6 +1,7 @@
 'use strict';
 /* Importação por IA (PDF/foto) e backup JSON do planner selecionado */
 async function extractPdf(file){
+ await carregarPdfJs();
  const buf=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise;let out='';
  for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),c=await p.getTextContent();out+='--- Página '+i+' ---\n'+c.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}
  return out.trim()}

@@ -1,5 +1,8 @@
 # Planner Escolar Familiar — histórico de versões
 
+## v2.3.1 — 19/12/2026
+- Abertura mais leve: o leitor de PDF (~95 KB comprimido) é baixado só na primeira importação de PDF.
+
 ## v2.3.0 — 19/12/2026
 - Confirmações e campos de digitação no design comum (core/js/dialogs.js), no lugar das caixas do navegador: remover acesso, renomear e excluir planner, excluir registro, importar e nova senha.
 - Excluir planner: o nome é conferido na própria janela, que mostra o erro sem fechar.
